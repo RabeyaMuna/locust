@@ -20,10 +20,8 @@ jobs:
     strategy:
       matrix:
         include:
-        - name: Python 3.11
-          python: "3.11"
-          group: test
-          env: "test:all"
+          # Unit tests — SINGLE PYTHON VERSION ONLY
+        - {name: Python 3.11, python: '3.11', group: test, env: test:all}
 
     steps:
     - uses: actions/checkout@v4
@@ -42,24 +40,12 @@ jobs:
           "pyproject.toml"
           "uv.lock"
 
-    - name: Set up Node.js
-      uses: actions/setup-node@v4
-      with:
-        node-version: 22.x
-        cache: yarn
-        cache-dependency-path: locust/webui/yarn.lock
-
-    - name: Build Web UI
-      working-directory: locust/webui
-      run: |
-        yarn install --immutable
-        yarn build
-
     - run: uv venv --python ${{ matrix.python }}
 
-      # Install the Python test dependencies.
+      # Install only what's needed to run tests (no package build/install)
     - name: Install CI dependencies
       run: uv sync --group ${{ matrix.group }}
 
     - name: Run tests
       run: uv run hatch run +py=${{ matrix.python }} ${{ matrix.env }}
+

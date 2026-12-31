@@ -129,51 +129,51 @@ jobs:
         include:
           # Static analysis and utilities
         - name: Ruff
-          python: "3.12"
+          python: '3.12'
           os: ubuntu-latest
           group: lint
-          env: "lint:format"
+          env: lint:format
         - name: Mypy
-          python: "3.12"
+          python: '3.12'
           os: ubuntu-latest
           group: lint
-          env: "lint:types"
+          env: lint:types
 
           # Verification of builds and other aspects
         - name: Docs Build
-          python: "3.12"
+          python: '3.12'
           os: ubuntu-latest
           group: docs
-          env: "docs:build"
+          env: docs:build
 
           # OS Integration tests
         - name: Linux
-          python: "3.12"
+          python: '3.12'
           os: ubuntu-latest
           group: test
-          env: "integration_test_ci:fail_fast"
+          env: integration_test_ci:fail_fast
         - name: Windows
-          python: "3.12"
+          python: '3.12'
           os: windows-latest
           group: test
-          env: "integration_test_ci:fail_fast"
+          env: integration_test_ci:fail_fast
         - name: Linux_pytest_locustfile
-          python: "3.12"
+          python: '3.12'
           os: ubuntu-latest
           group: test
-          env: "integration_test_ci:test_pytest"
+          env: integration_test_ci:test_pytest
 
           # Unit tests on Python versions
         - name: Python 3.14
-          python: "3.14"
+          python: '3.14'
           os: ubuntu-latest
           group: test
-          env: "test:all"
+          env: test:all
         - name: Python 3.10
-          python: "3.10"
+          python: '3.10'
           os: ubuntu-latest
           group: test
-          env: "test:all"
+          env: test:all
 
     steps:
     - uses: actions/checkout@v4
